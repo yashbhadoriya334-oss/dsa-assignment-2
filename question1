@@ -1,0 +1,50 @@
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+
+def checkAVL(root):
+    if root is None:
+        return 0
+
+    leftHeight = checkAVL(root.left)
+    if leftHeight == -1:
+        return -1
+
+    rightHeight = checkAVL(root.right)
+    if rightHeight == -1:
+        return -1
+
+    if abs(leftHeight - rightHeight) > 1:
+        return -1
+
+    return max(leftHeight, rightHeight) + 1
+
+
+def checkBST(root, minimum, maximum):
+    if root is None:
+        return True
+
+    if root.data <= minimum or root.data >= maximum:
+        return False
+
+    return (checkBST(root.left, minimum, root.data) and
+            checkBST(root.right, root.data, maximum))
+
+
+def isAVL(root):
+    return checkAVL(root) != -1 and checkBST(root, float('-inf'), float('inf'))
+
+
+root = Node(20)
+root.left = Node(10)
+root.right = Node(30)
+root.left.left = Node(5)
+root.left.right = Node(15)
+
+if isAVL(root):
+    print("The given tree is an AVL Tree")
+else:
+    print("The given tree is not an AVL Tree")
